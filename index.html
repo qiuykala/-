@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>رسالة اعتذار</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#ffe5ec,#fff8fa);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+}
+
+/* الظرف */
+
+#envelopePage{
+    text-align:center;
+}
+
+.envelope{
+    position:relative;
+    width:330px;
+    height:220px;
+    background:#ffb6c1;
+    border-radius:12px;
+    cursor:pointer;
+    box-shadow:0 10px 25px rgba(0,0,0,.15);
+    overflow:hidden;
+}
+
+.envelope::before{
+    content:"";
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:#ffa6b6;
+    clip-path:polygon(0 0,50% 55%,100% 0);
+    transform-origin:top;
+    transition:1s;
+    z-index:3;
+}
+
+.envelope.open::before{
+    transform:rotateX(180deg);
+}
+
+.letter{
+    position:absolute;
+    width:90%;
+    height:85%;
+    background:white;
+    top:100%;
+    left:50%;
+    transform:translateX(-50%);
+    border-radius:15px;
+    padding:20px;
+    transition:1s;
+    z-index:2;
+    text-align:center;
+}
+
+.envelope.open .letter{
+    top:10px;
+}
+
+.letter img{
+    width:70px;
+    height:70px;
+    border-radius:50%;
+    object-fit:cover;
+    margin-bottom:10px;
+    border:3px solid #ffd3db;
+}
+
+.letter h2{
+    color:#ff5f7a;
+    margin-bottom:8px;
+}
+
+.letter p{
+    color:#555;
+    line-height:1.8;
+    font-size:15px;
+}
+
+.openText{
+    margin-top:20px;
+    color:#ff5f7a;
+    font-size:18px;
+}
+
+/* الموقع */
+
+#site{
+    display:none;
+    flex-direction:column;
+    align-items:center;
+}
+
+.card{
+    background:white;
+    width:360px;
+    padding:35px;
+    border-radius:25px;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,.1);
+}
+
+h1{
+    color:#ff5f7a;
+    margin-bottom:15px;
+}
+
+p{
+    color:#555;
+    line-height:1.9;
+    font-size:18px;
+    margin-bottom:20px;
+}
+
+.buttons{
+    display:flex;
+    justify-content:center;
+    gap:10px;
+}
+
+button{
+    border:none;
+    padding:12px 22px;
+    border-radius:14px;
+    cursor:pointer;
+    color:white;
+    font-size:16px;
+    transition:.3s;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+.accept{
+    background:#ff5f7a;
+}
+
+.reject{
+    background:#666;
+}
+
+#result{
+    margin-top:20px;
+    font-size:22px;
+    color:#ff5f7a;
+}
+
+canvas{
+    margin-top:20px;
+    background:white;
+    border-radius:20px;
+    box-shadow:0 5px 20px rgba(0,0,0,.1);
+    display:none;
+    touch-action:none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- الظرف -->
+
+<div id="envelopePage">
+
+    <div class="envelope" id="envelope" onclick="openEnvelope()">
+
+        <div class="letter">
+
+            <!-- الصورة -->
+            <img src="M.jpg" alt="M">
+
+            <h2>رسالة لأستاذة ملاك 💌</h2>
+
+            <p>
+                فيه كلام بخاطري وودي توصله لك،
+                اضغطي الظرف 🤍
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="openText">
+        اضغطي لفتح الرسالة
+    </div>
+
+</div>
+
+<!-- الموقع -->
+
+<div id="site">
+
+    <div class="card">
+
+        <h1>أ. ملاك 🌷</h1>
+
+        <p>
+            اعتذر إذا زعلتك،  
+            والله ما كان قصدي 🤍
+        </p>
+
+        <h3 style="margin-bottom:15px;">اعتذاري مقبول؟</h3>
+
+        <div class="buttons">
+            <button class="accept" onclick="acceptApology()">قبول</button>
+            <button class="reject" onclick="rejectApology()">رفض</button>
+        </div>
+
+        <div id="result"></div>
+
+    </div>
+
+    <canvas id="canvas" width="700" height="400"></canvas>
+
+</div>
+
+<script>
+
+function openEnvelope(){
+
+    document.getElementById("envelope").classList.add("open");
+
+    setTimeout(()=>{
+        document.getElementById("envelopePage").style.display="none";
+        document.getElementById("site").style.display="flex";
+    },1200);
+}
+
+const result = document.getElementById("result");
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
+
+function acceptApology(){
+
+    result.innerHTML = "يسلموو أ. ملاك 🤍";
+
+    canvas.style.display = "block";
+
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    ctx.fillStyle = "#ff5f7a";
+    ctx.font = "45px sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("يسلموو أ. ملاك 🌷", canvas.width/2, 80);
+}
+
+function rejectApology(){
+    result.innerHTML = "☹️";
+    canvas.style.display = "none";
+}
+
+let drawing = false;
+
+function start(e){
+    drawing = true;
+    draw(e);
+}
+
+function end(){
+    drawing = false;
+    ctx.beginPath();
+}
+
+function draw(e){
+
+    if(!drawing) return;
+
+    let x,y;
+
+    if(e.touches){
+        x = e.touches[0].clientX - canvas.offsetLeft;
+        y = e.touches[0].clientY - canvas.offsetTop;
+    }else{
+        x = e.offsetX;
+        y = e.offsetY;
+    }
+
+    ctx.lineWidth = 4;
+    ctx.lineCap = "round";
+    ctx.strokeStyle = "#ff5f7a";
+
+    ctx.lineTo(x,y);
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(x,y);
+}
+
+canvas.addEventListener("mousedown",start);
+canvas.addEventListener("mouseup",end);
+canvas.addEventListener("mousemove",draw);
+
+canvas.addEventListener("touchstart",start);
+canvas.addEventListener("touchend",end);
+canvas.addEventListener("touchmove",draw);
+
+</script>
+
+</body>
+</html>
